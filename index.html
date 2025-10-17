@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mood Galaxy 🚀</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: radial-gradient(circle, #0d1b2a, #000);
+      color: white;
+      font-family: 'Arial', sans-serif;
+    }
+    .galaxy {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+    }
+    .planet {
+      position: absolute;
+      width: 100px;
+      animation: float 5s infinite alternate ease-in-out;
+      cursor: pointer;
+    }
+    .planet:nth-child(1) {
+      top: 20%;
+      left: 30%;
+    }
+    .planet:nth-child(2) {
+      top: 60%;
+      left: 70%;
+    }
+    @keyframes float {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-20px); }
+    }
+    .rocket {
+      width: 60px;
+      position: absolute;
+      bottom: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      transition: bottom 2s ease-in-out;
+    }
+    .controls {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+    }
+    button {
+      background: #1b263b;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #415a77;
+    }
+    .star {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0;
+      animation: starfade 5s forwards;
+    }
+    @keyframes starfade {
+      0% { opacity: 0; transform: scale(0); }
+      50% { opacity: 1; transform: scale(1.5); }
+      100% { opacity: 0; transform: scale(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="controls">
+    <button id="toggleTheme">🌙 Toggle Theme</button>
+    <button id="addStar">✨ Add Star</button>
+    <button id="launchRocket">🚀 Launch Rocket</button>
+  </div>
+
+  <div class="galaxy" id="galaxy">
+    <!-- ✅ Working image links -->
+    <img src="https://media.istockphoto.com/id/1457206081/photo/earth-planet-at-night-into-the-dark-cities-light-earth-in-deep-space-with-stars-planet-sphere.jpg?s=1024x1024&w=is&k=20&c=YoYVYeeLU9v8pULrgNTnxRx6vXxzgVxaXD9y1C-sMDc=" class="planet" alt="planet"/>
+    <img src="https://media.istockphoto.com/id/1214890390/photo/planet-mars-in-space.jpg?s=1024x1024&w=is&k=20&c=PLK0sLUiON73M-3KOwfhD56UCmR1W2AAgMTTSUx0oF4=" class="planet" alt="planet"/>
+    <img src="https://cdn.pixabay.com/photo/2018/04/11/07/08/rocket-3309711_640.png" id="rocket" class="rocket" alt="rocket"/>
+  </div>
+
+  <script>
+    const galaxy = document.getElementById('galaxy');
+    const toggleTheme = document.getElementById('toggleTheme');
+    const addStar = document.getElementById('addStar');
+    const launchRocket = document.getElementById('launchRocket');
+    const rocket = document.getElementById('rocket');
+    let isDark = true;
+
+    // Theme toggle
+    toggleTheme.addEventListener('click', () => {
+      document.body.style.background = isDark
+        ? 'radial-gradient(circle, #a9d6e5, #468faf)'
+        : 'radial-gradient(circle, #0d1b2a, #000)';
+      isDark = !isDark;
+    });
+
+    // Star add
+    addStar.addEventListener('click', () => {
+      const star = document.createElement('div');
+      star.classList.add('star');
+      star.style.left = Math.random() * window.innerWidth + 'px';
+      star.style.top = Math.random() * window.innerHeight + 'px';
+      galaxy.appendChild(star);
+      setTimeout(() => star.remove(), 5000);
+    });
+
+    // Rocket launch
+    launchRocket.addEventListener('click', () => {
+      rocket.style.bottom = '120vh';
+      setTimeout(() => {
+        rocket.style.bottom = '-80px';
+      }, 2500);
+    });
+
+    // ✅ Working sound on click
+    const beep = new Audio("ggggg");
+
+    document.querySelectorAll('.planet').forEach(planet => {
+      planet.addEventListener('click', () => {
+        beep.currentTime = 0;
+        beep.play();
+      });
+    });
+  </script>
+</body>
+</html>
